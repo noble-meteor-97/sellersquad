@@ -1,3 +1,4 @@
 __pycache__/
-output/
-*.pyc
+# Local submission-prep files (not part of the public repo)
+DEVPOST_DRAFT.md
+VIDEO_SCRIPT.md

@@ -59,3 +59,10 @@ output/         audit.jsonl · results.json · dashboard.html (generated per run
 - One real bug found and fixed during verification: the stock lookup originally picked the first colour listed anywhere in the message (a buyer's "I only see blue and black" overrode the requested red). Fixed to use the colour named with the product; regression covered by the qty-0 check.
 - **GitHub:** public repo created and pushed — https://github.com/noble-meteor-97/sellersquad (visibility verified PUBLIC via `gh repo view`). Two commits: core engine, then demo/verification suite.
 - Remaining: **Phase 2** public deployment of the dashboard/front-end; **Phase 3** walkthrough video + Devpost submission prep. Nothing submitted to or registered on Devpost.
+
+### Phase 2 + Phase 3 prep — 1 Dec 2026 (done)
+
+- **Fresh demo re-run + verification:** `python3 run_demo.py` → 14/14 processed, outcomes unchanged (DRAFTED 9 · DRAFTED_AND_ESCALATED 2 · ESCALATED 2 · QUARANTINED 1; 11 drafts, 0 auto-sent; budget 56/100; 82 audit entries). `python3 verify.py` → **ALL 14 CHECKS PASSED**. No code changes needed.
+- **Public deployment:** the generated dashboard (fully self-contained, no external assets) is published via **GitHub Pages** from `docs/index.html` on `main` — live and verified loading (HTTP 200, correct title) at **https://noble-meteor-97.github.io/sellersquad/**.
+- **README updated:** live demo URL near the top + a "Demo results (fresh run, verified)" section with the outcome table; pushed to the repo.
+- **Phase 3 prep (files only, kept local — not in the public repo):** `DEVPOST_DRAFT.md` (complete submission text incl. rubric mapping) and `VIDEO_SCRIPT.md` (±2–3 min storyboard: problem → squad → run → injection quarantine → conflict + kill switch → audit close). **No video produced or uploaded; nothing submitted to Devpost — submission still waits for Farhan's explicit go.**

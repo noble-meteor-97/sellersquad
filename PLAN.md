@@ -51,4 +51,11 @@ output/         audit.jsonl · results.json · dashboard.html (generated per run
 
 ## Run log
 
-_(filled in as phases complete)_
+### Phase 1 — 1 Dec 2026 (done)
+
+- Scaffold + core implemented fresh in `~/workspace/zyrelyx/` (Python 3.12, stdlib only): `audit.py`, `governor.py`, `agents.py`, `engine.py`, `dashboard.py`, `run_demo.py`, `verify.py`; fixtures: 14 buyer messages + stock sheet (9 SKUs).
+- **Demo run (`python3 run_demo.py`):** 14/14 messages processed, no halt, budget 56/100 actions. Outcomes: **DRAFTED 9 · DRAFTED_AND_ESCALATED 2 (refund request, chargeback complaint) · ESCALATED 2 (conflicting instructions, fraud risk) · QUARANTINED 1 (prompt injection)**. 11 drafts created, all `auto_sent=False`; audit log 82 entries.
+- **Verification (`python3 verify.py`): ALL 14 CHECKS PASSED** — full-run completeness; injection quarantined with no draft; conflict escalated and never executed; no draft auto-sent; fraud escalated without a draft; stock answers match the sheet (blue hoodie M = 14 in stock, red hoodie L = 0 out of stock); send permission checked and denied for all 11 drafts; kill switch halted a run mid-inbox (3 processed, halt recorded); hard budget of 6 halted a run after 1 message; audit JSONL well-formed with increasing sequence.
+- One real bug found and fixed during verification: the stock lookup originally picked the first colour listed anywhere in the message (a buyer's "I only see blue and black" overrode the requested red). Fixed to use the colour named with the product; regression covered by the qty-0 check.
+- **GitHub:** public repo created and pushed — https://github.com/noble-meteor-97/sellersquad (visibility verified PUBLIC via `gh repo view`). Two commits: core engine, then demo/verification suite.
+- Remaining: **Phase 2** public deployment of the dashboard/front-end; **Phase 3** walkthrough video + Devpost submission prep. Nothing submitted to or registered on Devpost.
